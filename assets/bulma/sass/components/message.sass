@@ -1,3 +1,4 @@
+@use "sass:color"
 $message-background-color: $background !default
 $message-radius: $radius !default
 
@@ -40,18 +41,18 @@ $message-colors: $colors !default
   @each $name, $pair in $message-colors
     $color: nth($pair, 1)
     $color-invert: nth($pair, 2)
-    $color-lightning: max((100% - lightness($color)) - 2%, 0%)
+    $color-lightning: max((100% - color.channel($color, "lightness", $space: hsl)) - 2%, 0%)
     $color-luminance: colorLuminance($color)
     $darken-percentage: $color-luminance * 70%
     $desaturate-percentage: $color-luminance * 30%
     &.is-#{$name}
-      background-color: lighten($color, $color-lightning)
+      background-color: color.adjust($color, $lightness: $color-lightning, $space: hsl)
       .message-header
         background-color: $color
         color: $color-invert
       .message-body
         border-color: $color
-        color: desaturate(darken($color, $darken-percentage), $desaturate-percentage)
+        color: color.adjust(color.adjust($color, $lightness: -1 * $darken-percentage, $space: hsl), $saturation: -1 * $desaturate-percentage, $space: hsl)
 
 .message-header
   align-items: center

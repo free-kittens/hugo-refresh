@@ -1,3 +1,4 @@
+@use "sass:color";
 /* ==========================================================================
 Sidebar Styles 
 ========================================================================== */
@@ -86,7 +87,7 @@ Sidebar Styles
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid lighten($dark-grey, 5%);
+        border-bottom: 1px solid color.adjust($dark-grey, $lightness: 5%, $space: hsl);
         padding: 0 20px;
         img {
             height: 32px;
@@ -139,9 +140,9 @@ Sidebar Styles
                     }
                     li {
                         a {
-                            background-color: darken($dark-grey, 5%);
+                            background-color: color.adjust($dark-grey, $lightness: -5%, $space: hsl);
                             padding-left: 62px;
-                            border-bottom: 1px solid darken($dark-grey, 2%);
+                            border-bottom: 1px solid color.adjust($dark-grey, $lightness: -2%, $space: hsl);
                             font-size: .8rem;
                             &:hover {
                                 color: $primary;

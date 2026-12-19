@@ -1,3 +1,4 @@
+@use "sass:color"
 $navbar-background-color: $white !default
 $navbar-box-shadow-size: 0 2px 0 0 !default
 $navbar-box-shadow-color: $background !default
@@ -72,7 +73,7 @@ $navbar-breakpoint: $desktop !default
           &:focus,
           &:hover,
           &.is-active
-            background-color: darken($color, 5%)
+            background-color: color.adjust($color, $lightness: -5%, $space: hsl)
             color: $color-invert
         .navbar-link
           &::after
@@ -90,7 +91,7 @@ $navbar-breakpoint: $desktop !default
             &:focus,
             &:hover,
             &.is-active
-              background-color: darken($color, 5%)
+              background-color: color.adjust($color, $lightness: -5%, $space: hsl)
               color: $color-invert
           .navbar-link
             &::after
@@ -98,7 +99,7 @@ $navbar-breakpoint: $desktop !default
         .navbar-item.has-dropdown:focus .navbar-link,
         .navbar-item.has-dropdown:hover .navbar-link,
         .navbar-item.has-dropdown.is-active .navbar-link
-          background-color: darken($color, 5%)
+          background-color: color.adjust($color, $lightness: -5%, $space: hsl)
           color: $color-invert
         .navbar-dropdown
           a.navbar-item

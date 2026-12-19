@@ -1,3 +1,4 @@
+@use "sass:color"
 $tag-background-color: $background !default
 $tag-color: $text !default
 $tag-radius: $radius !default
@@ -110,9 +111,9 @@ $tag-delete-margin: 1px !default
       width: 1px
     &:hover,
     &:focus
-      background-color: darken($tag-background-color, 5%)
+      background-color: color.adjust($tag-background-color, $lightness: -5%, $space: hsl)
     &:active
-      background-color: darken($tag-background-color, 10%)
+      background-color: color.adjust($tag-background-color, $lightness: -10%, $space: hsl)
   &.is-rounded
     border-radius: $radius-rounded
 

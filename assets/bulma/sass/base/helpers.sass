@@ -1,3 +1,4 @@
+@use "sass:color"
 // Float
 
 .is-clearfix
@@ -101,7 +102,7 @@ $alignments: ('centered': 'center', 'justified': 'justify', 'left': 'left', 'rig
   a.has-text-#{$name}
     &:hover,
     &:focus
-      color: darken($color, 10%) !important
+      color: color.adjust($color, $lightness: -10%, $space: hsl) !important
   .has-background-#{$name}
     background-color: $color !important
 

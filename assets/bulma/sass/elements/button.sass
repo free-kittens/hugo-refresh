@@ -1,3 +1,4 @@
+@use "sass:color"
 $button-color: $grey-darker !default
 $button-background-color: $white !default
 $button-family: false !default
@@ -107,7 +108,7 @@ $button-static-border-color: $grey-lighter !default
       color: $button-text-hover-color
     &:active,
     &.is-active
-      background-color: darken($button-text-hover-background-color, 5%)
+      background-color: color.adjust($button-text-hover-background-color, $lightness: -5%, $space: hsl)
       color: $button-text-hover-color
     &[disabled],
     fieldset[disabled] &
@@ -123,7 +124,7 @@ $button-static-border-color: $grey-lighter !default
       color: $color-invert
       &:hover,
       &.is-hovered
-        background-color: darken($color, 2.5%)
+        background-color: color.adjust($color, $lightness: -2.5%, $space: hsl)
         border-color: transparent
         color: $color-invert
       &:focus,
@@ -134,7 +135,7 @@ $button-static-border-color: $grey-lighter !default
           box-shadow: $button-focus-box-shadow-size rgba($color, 0.25)
       &:active,
       &.is-active
-        background-color: darken($color, 5%)
+        background-color: color.adjust($color, $lightness: -5%, $space: hsl)
         border-color: transparent
         color: $color-invert
       &[disabled],
@@ -147,7 +148,7 @@ $button-static-border-color: $grey-lighter !default
         color: $color
         &:hover,
         &.is-hovered
-          background-color: darken($color-invert, 5%)
+          background-color: color.adjust($color-invert, $lightness: -5%, $space: hsl)
         &[disabled],
         fieldset[disabled] &
           background-color: $color-invert
